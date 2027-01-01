@@ -7,6 +7,7 @@
 #include <linux/mutex.h>
 #include <linux/reset.h>
 #include <linux/spinlock.h>
+#include <linux/version.h>
 
 #include <media/v4l2-async.h>
 #include <media/v4l2-device.h>
@@ -98,9 +99,15 @@ const struct cv181x_camera_format *cv181x_camera_vi_format(unsigned int index);
 void cv181x_camera_fill_pix(struct v4l2_pix_format *pix,
 			    const struct cv181x_camera_format *fmt,
 			    u32 width, u32 height);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
 int cv181x_csi2_set_format(struct v4l2_subdev *sd,
 			   const struct v4l2_subdev_client_info *ci,
 			   struct v4l2_subdev_state *state,
 			   struct v4l2_subdev_format *fmt);
+#else
+int cv181x_csi2_set_format(struct v4l2_subdev *sd,
+			   struct v4l2_subdev_state *state,
+			   struct v4l2_subdev_format *fmt);
+#endif
 
 #endif

@@ -90,10 +90,16 @@ static int cv181x_csi2_enum_mbus_code(struct v4l2_subdev *sd,
 	return 0;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
 int cv181x_csi2_set_format(struct v4l2_subdev *sd,
 			   const struct v4l2_subdev_client_info *ci,
 			   struct v4l2_subdev_state *state,
 			   struct v4l2_subdev_format *format)
+#else
+int cv181x_csi2_set_format(struct v4l2_subdev *sd,
+			   struct v4l2_subdev_state *state,
+			   struct v4l2_subdev_format *format)
+#endif
 {
 	struct cv181x_camera_dev *cam = sd_to_cv181x_csi2(sd);
 	const struct cv181x_camera_format *csi2_fmt;
@@ -151,7 +157,11 @@ static int cv181x_csi2_init_state(struct v4l2_subdev *sd,
 		},
 	};
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(7, 4, 0)
 	return cv181x_csi2_set_format(sd, NULL, state, &format);
+#else
+	return cv181x_csi2_set_format(sd, state, &format);
+#endif
 }
 
 static int cv181x_csi2_enable_streams(struct v4l2_subdev *sd,
